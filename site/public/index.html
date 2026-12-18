@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Catatan Duit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7f4;--grid:#dfe9e4;--card:#fffefb;--ink:#2e3a46;--soft:#6c7a86;--line:#cfdad4;--sage:#7fb59a;--sage-d:#3f7d62;--lav:#cdbff0;--butter:#f7e08a;--coral:#ef8f8a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d2622;--grid:#26322d;--card:#26312c;--ink:#e8efe9;--soft:#9fb0a6;--line:#3b4a43;--sage:#7fb59a;--sage-d:#9ad3b8;--lav:#6d5fa3;--butter:#8a7a2c;--coral:#d9726d}}
+:root[data-theme="dark"]{--bg:#1d2622;--grid:#26322d;--card:#26312c;--ink:#e8efe9;--soft:#9fb0a6;--line:#3b4a43;--sage:#7fb59a;--sage-d:#9ad3b8;--lav:#6d5fa3;--butter:#8a7a2c;--coral:#d9726d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font-family:'Patrick Hand','Comic Sans MS',cursive;font-size:19px;line-height:1.4}
+main{max-width:720px;margin:0 auto;padding:22px 16px 60px}
+h1,h2,.hand{font-family:'Caveat','Patrick Hand',cursive;font-weight:700;margin:0}
+h1{font-size:50px;line-height:1}
+h2{font-size:32px;margin-bottom:6px}
+.sub{color:var(--soft);margin:2px 0 18px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px 22px 16px 24px;padding:16px 18px;margin-bottom:18px;box-shadow:4px 5px 0 var(--line)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:2.5px dashed var(--sage);border-radius:20px;padding:22px 12px;cursor:pointer;background:transparent;color:var(--ink);font:inherit;width:100%}
+.drop:hover,.drop:focus-visible{background:color-mix(in srgb,var(--sage) 14%,transparent);outline:none}
+.drop b{font-family:'Caveat',cursive;font-size:30px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>label{flex:1 1 140px;display:flex;flex-direction:column;font-size:16px;color:var(--soft)}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:7px 10px;margin-top:3px;min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--sage-d)}
+button.btn{font:inherit;font-size:20px;cursor:pointer;border:2px solid var(--ink);border-radius:14px;padding:6px 16px;background:var(--sage);color:#1c2b24;box-shadow:2px 3px 0 var(--ink)}
+button.btn:active{transform:translate(2px,3px);box-shadow:none}
+button.btn.alt{background:transparent;color:var(--ink);box-shadow:none;border-style:dashed}
+button.btn:focus-visible,.nav:focus-visible,.x:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.status{margin:8px 0 0;color:var(--soft)}
+.preview{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.preview img{width:72px;height:96px;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.nav{font:inherit;font-size:26px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:50%;width:40px;height:40px;cursor:pointer;line-height:1}
+.verdict{display:flex;gap:14px;align-items:center;background:var(--butter);color:#2e3a46;border-radius:16px;padding:12px 14px;margin:10px 0 4px}
+.verdict.good{background:#bfe3cf}.verdict.bad{background:#f7c4c0}
+.verdict .face{font-size:40px;line-height:1}
+.big{font-family:'Caveat',cursive;font-size:44px;line-height:1}
+.cat{margin:12px 0}
+.cat .top{display:flex;justify-content:space-between;gap:8px}
+.cat .nm i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;border:1.5px solid var(--ink)}
+.bar{position:relative;height:16px;background:var(--bg);border:2px solid var(--ink);border-radius:10px;margin-top:4px;overflow:visible}
+.bar span{display:block;height:100%;border-radius:7px}
+.bar em{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink);border-radius:2px}
+.note{font-size:16px;color:var(--soft)}
+.up{color:#c4554f}.down{color:var(--sage-d)}
+.legend{font-size:15px;color:var(--soft);margin-top:6px}
+ul{list-style:none;margin:0;padding:0}
+li.it{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:2px dotted var(--line)}
+li.it:last-child{border:0}
+li.it .m{flex:1;min-width:0}
+li.it .m div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:14px;border:1.5px solid var(--ink);border-radius:9px;padding:0 7px;margin-left:6px;color:#2e3a46}
+.x{border:0;background:transparent;color:var(--soft);font-size:24px;cursor:pointer}
+.cs{font-size:15px;padding:2px 6px;margin:0;border-color:var(--ink);border-radius:9px;max-width:130px}
+.empty{text-align:center;color:var(--soft);padding:10px 0}
+.hide{display:none}
+@media (prefers-reduced-motion:no-preference){.verdict .face{transition:transform .3s}.verdict:hover .face{transform:rotate(-12deg)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Catatan Duit</h1>
+<p class="sub">Foto nota, sisanya biar kebaca sendiri. Santai aja.</p>
+
+<section class="card" id="add">
+<h2>Nota baru</h2>
+<input type="file" id="file" accept="image/*" multiple class="hide">
+<button class="drop" id="pick" type="button"><b>Foto atau pilih nota</b><span>Langsung kebaca, tiap barang dikategorikan otomatis. Boleh kirim beberapa nota sekaligus.</span></button>
+<p class="status" id="status" aria-live="polite"></p>
+<div id="form" class="hide">
+<div class="preview"><img id="thumb" alt="Foto nota"><div class="row" style="flex:1">
+<label>Toko<input id="f-store"></label>
+<label>Tanggal<input id="f-date" type="date"></label>
+<label>Total (¥)<input id="f-total" type="number" inputmode="numeric" min="0"></label>
+<label>Kategori<select id="f-cat"></select></label></div></div>
+<div class="row"><button class="btn" id="save" type="button">Simpan</button><button class="btn alt" id="cancel" type="button">Batal</button></div>
+</div>
+<p class="note" style="margin:10px 0 0">Nggak ada nota? <a href="#" id="manual" style="color:var(--sage-d)">Tulis manual</a>.</p>
+</section>
+
+<section class="card">
+<div class="mnav"><button class="nav" id="prev" aria-label="Bulan sebelumnya">‹</button><h2 id="mlabel" style="margin:0"></h2><button class="nav" id="next" aria-label="Bulan berikutnya">›</button></div>
+<div id="dash"></div>
+</section>
+
+<section class="card">
+<h2>Catatan bulan ini</h2>
+<ul id="list"></ul>
+</section>
+</main>
+<script>
+const CATS={"Makan":"#f2a477","Belanja bulanan":"#7fb59a","Transport":"#86b6e0","Kesehatan":"#ef8f8a","Hiburan":"#b9a8e0","Tagihan":"#e6c65c","Lainnya":"#a9b4bd"};
+const KEY="catatan-duit-v1";
+let items=[],cur=ym(new Date()),thumbUrl=null;
+try{items=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){items=[]}
+items=items.filter(i=>!/^d\d\d$/.test(i.id));
+const $=id=>document.getElementById(id);
+function ym(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function shift(k,n){const[y,m]=k.split("-").map(Number);return ym(new Date(y,m-1+n,1))}
+function label(k){const[y,m]=k.split("-").map(Number);return new Date(y,m-1,1).toLocaleDateString("id-ID",{month:"long",year:"numeric"})}
+const rp=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+$("f-cat").innerHTML=Object.keys(CATS).map(c=>`<option>${esc(c)}</option>`).join("");
+
+function totals(k){const t={};items.filter(i=>i.date.startsWith(k)).forEach(i=>t[i.cat]=(t[i.cat]||0)+i.total);return t}
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+
+function render(){
+  $("mlabel").textContent=label(cur);
+  const now=totals(cur),total=sum(now);
+  const prevKeys=[1,2,3].map(n=>shift(cur,-n)).filter(k=>items.some(i=>i.date.startsWith(k)));
+  const avg={};prevKeys.forEach(k=>{const t=totals(k);for(const c in t)avg[c]=(avg[c]||0)+t[c]/prevKeys.length});
+  const avgTotal=sum(avg);
+  let h="";
+  if(!total&&!items.length){h=`<p class="empty">Belum ada catatan. Foto nota pertamamu di atas ya.</p>`}
+  else{
+    if(prevKeys.length&&avgTotal){
+      const r=total/avgTotal,pct=Math.round(Math.abs(r-1)*100);
+      let cls="",face="🙂",msg=`Pas, sama kayak biasanya.`;
+      if(!total){face="🌱";msg="Belum ada pengeluaran bulan ini."}
+      else if(r<.9){cls="good";face="😎";msg=`Hemat! ${pct}% lebih irit dari rata-rata ${prevKeys.length} bulan lalu.`}
+      else if(r>1.1){cls="bad";face="😬";msg=`Agak boros, ${pct}% di atas rata-rata ${prevKeys.length} bulan lalu.`}
+      h+=`<div class="big">${rp(total)}</div><div class="verdict ${cls}"><span class="face">${face}</span><div>${msg}<div class="note" style="color:#2e3a46">Rata-rata biasanya ${rp(avgTotal)}</div></div></div>`;
+    }else{
+      h+=`<div class="big">${rp(total)}</div><div class="verdict"><span class="face">📒</span><div>Belum ada bulan sebelumnya buat dibandingin. Catat terus ya.</div></div>`;
+    }
+    const cats=Object.keys(CATS).filter(c=>now[c]||avg[c]);
+    const max=Math.max(1,...cats.map(c=>Math.max(now[c]||0,avg[c]||0)));
+    h+=cats.map(c=>{
+      const v=now[c]||0,a=avg[c]||0;
+      let d="";
+      if(prevKeys.length&&a){const p=Math.round((v/a-1)*100);d=v>a*1.1?`<span class="up">naik ${p}%</span>`:v<a*.9?`<span class="down">turun ${Math.abs(p)}%</span>`:`<span class="note">stabil</span>`}
+      else if(prevKeys.length&&v){d=`<span class="up">baru muncul</span>`}
+      return `<div class="cat"><div class="top"><span class="nm"><i style="background:${CATS[c]}"></i>${esc(c)}</span><span>${rp(v)} ${d}</span></div><div class="bar"><span style="width:${v/max*100}%;background:${CATS[c]}"></span>${a?`<em style="left:calc(${a/max*100}% - 1px)"></em>`:""}</div></div>`}).join("");
+    if(prevKeys.length)h+=`<div class="legend">Garis hitam = rata-rata ${prevKeys.length} bulan sebelumnya</div>`;
+  }
+  $("dash").innerHTML=h;
+  const list=items.filter(i=>i.date.startsWith(cur)).sort((a,b)=>b.date.localeCompare(a.date));
+  $("list").innerHTML=list.length?list.map(i=>`<li class="it"><div class="m"><div>${esc(i.name||i.store||"Tanpa nama")}</div><div class="note">${i.name&&i.store?esc(i.store)+" · ":""}${esc(new Date(i.date+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"short"}))}</div></div><select class="cs" data-id="${esc(i.id)}" aria-label="Kategori" style="background:${CATS[i.cat]||CATS.Lainnya};color:#2e3a46">${Object.keys(CATS).map(c=>`<option${c===i.cat?" selected":""}>${esc(c)}</option>`).join("")}</select><b>${rp(i.total)}</b><button class="x" data-id="${esc(i.id)}" aria-label="Hapus catatan">×</button></li>`).join(""):`<li class="empty">Belum ada catatan di bulan ini.</li>`;
+}
+
+function openForm(d,img){
+  $("f-store").value=d.store||"";$("f-date").value=d.date||new Date().toISOString().slice(0,10);
+  $("f-total").value=d.total||"";$("f-cat").value=CATS[d.cat]?d.cat:"Lainnya";
+  if(thumbUrl){URL.revokeObjectURL(thumbUrl);thumbUrl=null}
+  if(img){thumbUrl=URL.createObjectURL(img);$("thumb").src=thumbUrl;$("thumb").style.display=""}else $("thumb").style.display="none";
+  $("form").classList.remove("hide");$("f-store").focus();
+}
+function closeForm(){$("form").classList.add("hide");$("status").textContent=""}
+
+function shrink(file){return new Promise((res,rej)=>{
+  const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{const s=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement("canvas");
+    c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("gagal")),"image/jpeg",.85)};
+  img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("gambar tidak terbaca"))};img.src=u})}
+
+$("pick").onclick=()=>$("file").click();
+async function autoScan(files){
+  const st=$("status");let ok=0,fail=0;
+  let code=localStorage.getItem("cd-code")||"";
+  if(!code){code=(prompt("Masukkan kode akses (tanya orang yang kasih link ini)")||"").trim();if(!code){st.textContent="Kode akses dibutuhkan untuk baca nota.";return}}
+  for(let n=0;n<files.length;n++){
+    st.textContent=`Lagi baca nota ${n+1} dari ${files.length}…`;
+    try{
+      const blob=await shrink(files[n]),today=new Date().toISOString().slice(0,10);
+      const b64=await new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(",")[1]);f.onerror=rej;f.readAsDataURL(blob)});
+      const resp=await fetch("/.netlify/functions/scan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,image:b64,today})});
+      if(resp.status===401){localStorage.removeItem("cd-code");st.textContent="Kode akses salah. Coba lagi dan masukkan kode yang benar.";return}
+      if(!resp.ok)throw new Error("gagal");
+      const r=await resp.json();
+      localStorage.setItem("cd-code",code);
+      const lines=(r.items||[]).map(x=>({name:String(x.name||"").slice(0,60),price:Number(x.price)||0,cat:CATS[x.category]?x.category:"Lainnya"})).filter(x=>x.price>0);
+      const total=Number(r.total)||0,s=lines.reduce((a,b)=>a+b.price,0);
+      if(!lines.length&&total>0)lines.push({name:"",price:total,cat:"Lainnya"});
+      if(!lines.length)throw new Error("kosong");
+      const k=total>0&&s>0?total/s:1,date=/^\d{4}-\d{2}-\d{2}$/.test(r.date)?r.date:today,rid=Date.now().toString(36)+n;
+      lines.forEach((x,i)=>items.push({id:rid+"-"+i,store:String(r.store||"").slice(0,40),date,name:x.name,total:Math.round(x.price*k),cat:x.cat}));
+      persist();cur=date.slice(0,7);render();ok++;
+    }catch(e){fail++}
+  }
+  st.textContent=ok?`Beres, ${ok} nota masuk dan sudah dikategorikan.${fail?` ${fail} nota belum kebaca, coba foto lebih terang dan lurus.`:""} Kalau ada yang salah kategori, ganti langsung di daftar bawah.`:"Notanya belum kebaca. Coba foto lebih terang dan lurus, atau tulis manual.";
+}
+$("file").onchange=e=>{const f=[...e.target.files];e.target.value="";if(f.length)autoScan(f)};
+$("manual").onclick=e=>{e.preventDefault();$("status").textContent="";openForm({})};
+$("cancel").onclick=closeForm;
+$("save").onclick=()=>{
+  const total=Number($("f-total").value),date=$("f-date").value;
+  if(!(total>0)||!date){$("status").textContent="Isi tanggal dan total dulu ya.";return}
+  items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),store:$("f-store").value.trim(),date,total,cat:$("f-cat").value});
+  persist();cur=date.slice(0,7);closeForm();render();
+};
+$("list").onclick=e=>{const b=e.target.closest(".x");if(!b)return;items=items.filter(i=>i.id!==b.dataset.id);persist();render()};
+$("list").onchange=e=>{const s=e.target.closest(".cs");if(!s)return;const it=items.find(i=>i.id===s.dataset.id);if(it){it.cat=s.value;persist();render()}};
+$("prev").onclick=()=>{cur=shift(cur,-1);render()};
+$("next").onclick=()=>{cur=shift(cur,1);render()};
+render();
+</script>
+</body>
+</html>
